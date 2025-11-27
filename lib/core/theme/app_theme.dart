@@ -4,25 +4,37 @@ import 'app_colors.dart';
 class AppTheme {
   static ThemeData light = ThemeData(
     brightness: Brightness.light,
-    scaffoldBackgroundColor: Colors.white,
     primaryColor: AppColors.primary,
-    textTheme: const TextTheme(
-      titleLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-      titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-      bodyMedium: TextStyle(fontSize: 15),
+    scaffoldBackgroundColor: Colors.white,
+    useMaterial3: true,
+
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      foregroundColor: Colors.black,
     ),
-    appBarTheme: const AppBarTheme(backgroundColor: Colors.white, foregroundColor: Colors.black87, elevation: 0),
+
+    colorScheme: ColorScheme.light(
+      primary: AppColors.primary,
+      secondary: AppColors.secondary,
+    ),
   );
 
   static ThemeData dark = ThemeData(
     brightness: Brightness.dark,
-    scaffoldBackgroundColor: const Color(0xFF121212),
     primaryColor: AppColors.primary,
-    textTheme: const TextTheme(
-      titleLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
-      titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white),
-      bodyMedium: TextStyle(fontSize: 15, color: Colors.white70),
+    scaffoldBackgroundColor: const Color(0xFF0D0D0D),
+    useMaterial3: true,
+
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF0D0D0D),
+      elevation: 0,
+      foregroundColor: Colors.white,
     ),
-    appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF1F1F1F), foregroundColor: Colors.white, elevation: 0),
+
+    colorScheme: ColorScheme.dark(
+      primary: AppColors.primary,
+      secondary: AppColors.secondary,
+    ),
   );
 }

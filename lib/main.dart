@@ -23,16 +23,19 @@ class SinaledApp extends StatefulWidget {
 class _SinaledAppState extends State<SinaledApp> {
   bool dark = false;
 
-  void toggleTheme() => setState(()=> dark = !dark);
+  void toggleTheme() => setState(() => dark = !dark);
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'SINALED Educador',
       debugShowCheckedModeBanner: false,
+
+      // TEMAS
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: dark? ThemeMode.dark: ThemeMode.light,
+      themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+
       initialRoute: '/login',
       routes: {
         '/login': (_) => LoginPage(onToggleTheme: toggleTheme),
@@ -43,7 +46,7 @@ class _SinaledAppState extends State<SinaledApp> {
         '/recados/add': (_) => const AddRecadoPage(),
         '/tarefas/add': (_) => const AddTarefaPage(),
         '/comportamento/registro': (_) => const RegistroComportamentoPage(),
-        '/perfil': (_) => const PerfilPage(),
+        '/perfil': (_) => PerfilPage(onToggleTheme: toggleTheme),
       },
     );
   }
